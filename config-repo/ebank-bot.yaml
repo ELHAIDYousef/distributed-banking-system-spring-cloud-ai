@@ -1,0 +1,10 @@
+spring:
+  ai:
+    mcp:
+      client:
+        streamable-http:
+          connections:
+            customer:
+              url: ${CUSTOMER_MCP_URL:http://localhost:8081/mcp}
+            account:
+              url: ${ACCOUNT_MCP_URL:http://localhost:8082/mcp}
