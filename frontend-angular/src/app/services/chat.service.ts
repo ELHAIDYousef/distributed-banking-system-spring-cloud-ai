@@ -36,7 +36,7 @@ export class ChatService {
         const data = event
           .split('\n')
           .filter(line => line.startsWith('data:'))
-          .map(line => line.slice(5).replace(/^ /, ''))
+          .map(line => line.slice(5))
           .join('\n');
         if (data) onChunk(data);
       }
