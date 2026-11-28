@@ -47,6 +47,7 @@ flowchart TB
 | `gateway-service` | 8888 | Single entry point, routes requests to services |
 | `customer-service` | 8081 | Customers (Spring Data REST) + MCP server |
 | `account-service` | 8082 | Bank accounts, enriched with customer data via OpenFeign + MCP server |
+| `frontend-angular` | 4200 | Angular 21 web application (customers, accounts, AI chat) |
 | `ebank-bot` | 8084 | AI agent (Spring AI + MCP client) for REST, Telegram and Discord |
 | `customer-db` | 5433 | PostgreSQL for customer-service |
 | `account-db` | 5434 | PostgreSQL for account-service |
@@ -91,6 +92,7 @@ Start them with Docker Compose from the project root, and wait until both contai
 4. `account-service`
 5. `gateway-service`
 6. `ebank-bot` — last, because it connects to the MCP servers at startup
+7. `frontend-angular` — in its folder run `npm install` then `npm start`, open http://localhost:4200
 
 ### 4. Check
 
@@ -115,6 +117,7 @@ A Postman collection is available in [`postman/`](postman/ebank.postman_collecti
 | 1 | `feature/core-services` | Customer & Account services, OpenFeign, Resilience4J, Eureka, Gateway, Swagger, Postman | [docs/01-core-services.md](docs/01-core-services.md) |
 | 2 | `feature/ai-agent` | MCP servers, Spring AI agent with memory, REST / Telegram / Discord bots | [docs/02-ai-agent.md](docs/02-ai-agent.md) |
 | 3 | `feature/config-service` | Spring Cloud Config Server, `config-repo`, config clients, `CustomerConfigParams` demo | [docs/03-config-service.md](docs/03-config-service.md) |
+| 4 | `feature/angular-frontend` | Streamed chat endpoint, gateway chat route + CORS, Angular 21 app (customers, accounts, AI chat) | [docs/04-angular-frontend.md](docs/04-angular-frontend.md) |
 | 3 | _next_ | Angular frontend | _coming next_ |
 
 ## Commit convention
