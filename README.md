@@ -94,6 +94,10 @@ Start them with Docker Compose from the project root, and wait until both contai
 6. `ebank-bot` — last, because it connects to the MCP servers at startup
 7. `frontend-angular` — in its folder run `npm install` then `npm start`, open http://localhost:4200
 
+### Run everything with Docker
+
+Stop the local services, then run `./deploy.sh` from the project root. It builds the jars and the images, starts the whole stack in the right order and runs smoke tests. The application is then on http://localhost:4200. See [docs/05-docker.md](docs/05-docker.md).
+
 ### 4. Check
 
 | URL | Expected |
@@ -118,6 +122,7 @@ A Postman collection is available in [`postman/`](postman/ebank.postman_collecti
 | 2 | `feature/ai-agent` | MCP servers, Spring AI agent with memory, REST / Telegram / Discord bots | [docs/02-ai-agent.md](docs/02-ai-agent.md) |
 | 3 | `feature/config-service` | Spring Cloud Config Server, `config-repo`, config clients, `CustomerConfigParams` demo | [docs/03-config-service.md](docs/03-config-service.md) |
 | 4 | `feature/angular-frontend` | Streamed chat endpoint, gateway chat route + CORS, Angular 21 app (customers, accounts, AI chat) | [docs/04-angular-frontend.md](docs/04-angular-frontend.md) |
+| 5 | `feature/docker` | Dockerfiles, nginx image for the frontend, full Docker Compose stack, deploy script | [docs/05-docker.md](docs/05-docker.md) |
 | 3 | _next_ | Angular frontend | _coming next_ |
 
 ## Commit convention
