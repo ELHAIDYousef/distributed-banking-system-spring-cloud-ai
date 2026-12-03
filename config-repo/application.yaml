@@ -10,3 +10,10 @@ management:
     web:
       exposure:
         include: health,info
+
+spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${KEYCLOAK_JWK_URI:http://localhost:8180/realms/ebank-realm/protocol/openid-connect/certs}
