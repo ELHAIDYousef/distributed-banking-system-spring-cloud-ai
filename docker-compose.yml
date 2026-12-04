@@ -97,7 +97,10 @@ services:
       CUSTOMER_DB_NAME: ${CUSTOMER_DB_NAME}
       CUSTOMER_DB_USERNAME: ${CUSTOMER_DB_USERNAME}
       CUSTOMER_DB_PASSWORD: ${CUSTOMER_DB_PASSWORD}
+      KEYCLOAK_JWK_URI: http://keycloak:8080/realms/ebank-realm/protocol/openid-connect/certs
     depends_on:
+      keycloak:
+        condition: service_healthy
       customer-db:
         condition: service_healthy
       discovery-service:
@@ -124,7 +127,10 @@ services:
       ACCOUNT_DB_NAME: ${ACCOUNT_DB_NAME}
       ACCOUNT_DB_USERNAME: ${ACCOUNT_DB_USERNAME}
       ACCOUNT_DB_PASSWORD: ${ACCOUNT_DB_PASSWORD}
+      KEYCLOAK_JWK_URI: http://keycloak:8080/realms/ebank-realm/protocol/openid-connect/certs
     depends_on:
+      keycloak:
+        condition: service_healthy
       account-db:
         condition: service_healthy
       discovery-service:
@@ -148,7 +154,10 @@ services:
     environment:
       CONFIG_SERVER_URL: http://config-service:9999
       EUREKA_URL: http://discovery-service:8761/eureka
+      KEYCLOAK_JWK_URI: http://keycloak:8080/realms/ebank-realm/protocol/openid-connect/certs
     depends_on:
+      keycloak:
+        condition: service_healthy
       discovery-service:
         condition: service_healthy
       config-service:
