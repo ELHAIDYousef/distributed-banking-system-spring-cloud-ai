@@ -1,6 +1,7 @@
 import { Component, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Customer } from '../models/customer.model';
+import { AuthService } from '../services/auth.service';
 import { CustomerService } from '../services/customer.service';
 
 @Component({
@@ -16,6 +17,7 @@ import { CustomerService } from '../services/customer.service';
       <div class="alert alert-danger">{{ error() }}</div>
     }
 
+    @if (auth.isAdmin) {
     <div class="card mb-4">
       <div class="card-header">Add a customer</div>
       <form class="card-body row g-2" (ngSubmit)="add()">
@@ -25,6 +27,7 @@ import { CustomerService } from '../services/customer.service';
         <div class="col-md-2 d-grid"><button class="btn btn-primary" type="submit"><i class="bi bi-plus-lg"></i> Add</button></div>
       </form>
     </div>
+    }
 
     <div class="table-responsive">
       <table class="table table-striped align-middle">
@@ -42,6 +45,7 @@ import { CustomerService } from '../services/customer.service';
 })
 export class Customers {
   private service = inject(CustomerService);
+  auth = inject(AuthService);
 
   customers = signal<Customer[]>([]);
   search = signal('');

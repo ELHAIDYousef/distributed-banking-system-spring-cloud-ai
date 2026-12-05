@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import { AuthService } from '../services/auth.service';
 
 @Component({
   selector: 'app-navbar',
@@ -29,9 +30,18 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
               </a>
             </li>
           </ul>
+          <span class="navbar-text text-white me-3">
+            <i class="bi bi-person-circle me-1"></i>{{ auth.userName() }}
+            @if (auth.isAdmin) { <span class="badge text-bg-warning ms-1">ADMIN</span> }
+          </span>
+          <button class="btn btn-outline-light btn-sm" type="button" (click)="auth.logout()">
+            <i class="bi bi-box-arrow-right"></i> Logout
+          </button>
         </div>
       </div>
     </nav>
   `
 })
-export class Navbar {}
+export class Navbar {
+  auth = inject(AuthService);
+}
