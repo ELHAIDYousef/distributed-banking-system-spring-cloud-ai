@@ -44,6 +44,7 @@ flowchart TB
 |---|---|---|
 | `discovery-service` | 8761 | Eureka service registry |
 | `config-service` | 9999 | Spring Cloud Config Server, reads `config-repo/` |
+| `keycloak` | 8180 | Identity provider (realm `ebank-realm`), started by Docker Compose |
 | `gateway-service` | 8888 | Single entry point, routes requests to services |
 | `customer-service` | 8081 | Customers (Spring Data REST) + MCP server |
 | `account-service` | 8082 | Bank accounts, enriched with customer data via OpenFeign + MCP server |
@@ -123,6 +124,7 @@ A Postman collection is available in [`postman/`](postman/ebank.postman_collecti
 | 3 | `feature/config-service` | Spring Cloud Config Server, `config-repo`, config clients, `CustomerConfigParams` demo | [docs/03-config-service.md](docs/03-config-service.md) |
 | 4 | `feature/angular-frontend` | Streamed chat endpoint, gateway chat route + CORS, Angular 21 app (customers, accounts, AI chat) | [docs/04-angular-frontend.md](docs/04-angular-frontend.md) |
 | 5 | `feature/docker` | Dockerfiles, nginx image for the frontend, full Docker Compose stack, deploy script | [docs/05-docker.md](docs/05-docker.md) |
+| 6 | `feature/keycloak-security` | Keycloak realm, JWT on gateway and services, roles, token relay, Angular login | [docs/06-security.md](docs/06-security.md) |
 | 3 | _next_ | Angular frontend | _coming next_ |
 
 ## Commit convention
