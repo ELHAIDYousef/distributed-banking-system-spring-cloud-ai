@@ -83,7 +83,7 @@ Copy `.env.example` to `.env` at the project root, then set real values: databas
 
 ### 2. Start the databases
 
-Start them with Docker Compose from the project root, and wait until both containers are `healthy`.
+For local development start only the infrastructure: `docker compose up -d customer-db account-db keycloak`, and wait until the containers are `healthy`. (`docker compose up -d` without names starts the whole stack, see the Docker section.) Sign in to the application with `user1` or `admin1` (passwords in [docs/06-security.md](docs/06-security.md) context: demo users of `keycloak/ebank-realm.json`).
 
 ### 3. Start the services (in this order)
 
