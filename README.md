@@ -2,6 +2,8 @@
 
 A microservices banking application built step by step, following Prof. Mohamed YOUSSFI's course series, with **PostgreSQL in Docker** instead of H2.
 
+> New to the project? Start with the [reference guide](docs/00-reference-guide.md).
+
 ## Architecture
 
 ```mermaid
