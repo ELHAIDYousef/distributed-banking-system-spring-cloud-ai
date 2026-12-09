@@ -123,7 +123,7 @@ Rule: secrets only in the root `.env` (never committed); every new variable is a
 | Keycloak refuses the realm file | File name must be `<realm>-realm.json` |
 | Preflight request answered 401 | Configure CORS in the security chain |
 | Customer call from account got 401 | Circuit breaker thread had no security context: wrap its executors |
-| Resilience4J keys written with a space (`circuit breaker`) in the original YAML | Not fixed yet; keys should be `circuitbreaker` and `timelimiter` |
+| Resilience4J keys written with a space (`circuit breaker`) were ignored by Spring | Write `circuitbreaker` and `timelimiter` without a space, also `spring.cloud.openfeign.circuitbreaker.enabled` |
 | Port 8080 already used | Keycloak published on 8180 |
 
 ## Checklist for the next application

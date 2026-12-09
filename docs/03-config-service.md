@@ -109,4 +109,4 @@ To see a change: edit `customer.config.welcome-message` in `config-repo/customer
 
 - `/actuator/refresh` was tried and **not kept**: refreshing the Eureka client bean failed with a `NullPointerException` in the Eureka client, so a restart is the way to apply new values.
 - With the `native` profile the search location is relative to the working directory, so the start folder matters.
-- The Resilience4J keys moved to `config-repo` were copied as they were. The original file wrote `circuit breaker` and `time limiter` with a space, which Spring does not read as `circuitbreaker` and `timelimiter`. This was kept unchanged on purpose and should be reviewed.
+- The Resilience4J keys moved to `config-repo` were copied as they were. The original file wrote `circuit breaker` and `time limiter` with a space, which Spring does not read as `circuitbreaker` and `timelimiter`. This was fixed later: the keys are now `circuitbreaker` and `timelimiter`, and `spring.cloud.openfeign.circuitbreaker.enabled` too.

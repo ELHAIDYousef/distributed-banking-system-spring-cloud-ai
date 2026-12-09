@@ -23,7 +23,7 @@ spring:
     config:
       enabled: true
     openfeign:
-      circuit breaker:
+      circuitbreaker:
         enabled: true
 
 server:
