@@ -1,0 +1,19 @@
+spring:
+  application:
+    name: config-service
+  profiles:
+    active: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: ${CONFIG_REPO:file:../config-repo}
+
+server:
+  port: ${CONFIG_SERVER_PORT:9999}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

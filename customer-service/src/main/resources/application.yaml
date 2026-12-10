@@ -6,7 +6,7 @@ spring:
     import:
       - "optional:file:.env[.properties]"
       - "optional:file:../.env[.properties]"
-      - "optional:configserver:"
+      - "optional:configserver:${CONFIG_SERVER_URL:http://localhost:9999}"
 
   datasource:
     url: jdbc:postgresql://${CUSTOMER_DB_HOST}:${CUSTOMER_DB_PORT}/${CUSTOMER_DB_NAME}
@@ -21,19 +21,9 @@ spring:
     discovery:
       enabled: true
     config:
-      enabled: false
+      enabled: true
 
-  ai:
-    mcp:
-      server:
-        name: customer-mcp-server
-        version: 1.0.0
-        type: SYNC
-        protocol: STREAMABLE
 
-eureka:
-  instance:
-    prefer-ip-address: true
 
 server:
   port: 8081

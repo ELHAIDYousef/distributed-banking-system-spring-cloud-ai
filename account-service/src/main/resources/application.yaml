@@ -6,7 +6,7 @@ spring:
     import:
       - "optional:file:.env[.properties]"
       - "optional:file:../.env[.properties]"
-      - "optional:configserver:"
+      - "optional:configserver:${CONFIG_SERVER_URL:http://localhost:9999}"
 
   datasource:
     url: jdbc:postgresql://${ACCOUNT_DB_HOST}:${ACCOUNT_DB_PORT}/${ACCOUNT_DB_NAME}
@@ -21,38 +21,10 @@ spring:
     discovery:
       enabled: true
     config:
-      enabled: false
+      enabled: true
     openfeign:
       circuit breaker:
         enabled: true
-  ai:
-    mcp:
-      server:
-        name: account-mcp-server
-        version: 1.0.0
-        type: SYNC
-        protocol: STREAMABLE
-
-
-eureka:
-  instance:
-    prefer-ip-address: true
-
-
-
-resilience4j:
-  circuit breaker:
-    configs:
-      default:
-        sliding-window-size: 10
-        failure-rate-threshold: 50
-        wait-duration-in-open-state: 10s
-        permitted-number-of-calls-in-half-open-state: 3
-  time limiter:
-    configs:
-      default:
-        timeout-duration: 3s
-
 
 server:
   port: 8082

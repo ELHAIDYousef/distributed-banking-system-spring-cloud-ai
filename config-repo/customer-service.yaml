@@ -1,0 +1,14 @@
+spring:
+  ai:
+    mcp:
+      server:
+        name: customer-mcp-server
+        version: 1.0.0
+        type: SYNC
+        protocol: STREAMABLE
+
+customer:
+  config:
+    welcome-message: ${CUSTOMER_WELCOME_MESSAGE:Welcome to the eBank customer service}
+    max-page-size: ${CUSTOMER_MAX_PAGE_SIZE:50}
+    registration-open: ${CUSTOMER_REGISTRATION_OPEN:true}
