@@ -20,6 +20,10 @@ spring:
               uri: lb://account-service
               predicates:
                 - Path=/accounts/**,/bankAccounts/**
+            - id: ebank-bot
+              uri: lb://ebank-bot
+              predicates:
+                - Path=/chat/**,/chatStream/**
 
 server:
   port: 8888

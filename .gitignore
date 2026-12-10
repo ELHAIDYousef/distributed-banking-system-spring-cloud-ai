@@ -164,6 +164,7 @@ coverage/
 vector-store/
 *.vectorstore.json
 models/
+!frontend-angular/src/app/models/
 *.gguf
 *.onnx
 
