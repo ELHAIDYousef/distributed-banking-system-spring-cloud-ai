@@ -189,7 +189,7 @@ $RECYCLE.BIN/
 # ---------------------------------------------------------------------
 # 11. Local agent files and documents (never committed)
 # ---------------------------------------------------------------------
-/CLAUDE-CODE-PROMPT.md
+/CLAUDE-CODE-PROMPT*.md
 /output.txt
 /*.pdf
 /CLAUDE.md
