@@ -105,6 +105,10 @@ To see a change: edit `customer.config.welcome-message` in `config-repo/customer
 | `images/03-config-server-customer.png` | Browser on `http://localhost:9999/customer-service/default` |
 | `images/03-customer-config.png` | Browser on `http://localhost:8081/customerConfig` |
 
+![Config server answer for customer-service](images/03-config-server-customer.png)
+
+![Result of the customerConfig endpoint](images/03-customer-config.png)
+
 ## Lessons learned
 
 - `/actuator/refresh` was tried and **not kept**: refreshing the Eureka client bean failed with a `NullPointerException` in the Eureka client, so a restart is the way to apply new values.

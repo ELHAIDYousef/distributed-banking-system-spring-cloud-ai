@@ -115,10 +115,20 @@ A full solution gives the bot its own client in Keycloak (client credentials), s
 | `images/06-keycloak-login.png` | Keycloak login page |
 | `images/06-user-view.png` | App logged in as `user1` (no add form) |
 | `images/06-admin-view.png` | App logged in as `admin1` (add form visible) |
+| `images/06-circuit-breaker.png` | Accounts page while `customer-service` is stopped: customers show Not available |
+
+![Keycloak login page](images/06-keycloak-login.png)
+
+![Customers page as user1](images/06-user-view.png)
+
+![Customers page as admin1](images/06-admin-view.png)
+
+![Accounts page with the circuit breaker fallback](images/06-circuit-breaker.png)
 
 ## Lessons learned
 
 - The realm file name must contain the realm name (`ebank-realm-realm.json`), or Keycloak refuses to start.
 - Spring Security answers 401 on a preflight request unless CORS is configured inside the security chain, so the gateway CORS moved there.
 - The security context is lost in the circuit breaker thread: this is the reason for the wrapped executors.
-- The Angular login was verified by building the application and by API tests; the browser flow still has to be checked by hand.
+- The Angular login was verified in a real browser (Playwright): login, token on every call, roles, logout.
+- `angular-oauth2-oidc` adds the token with a class-based HTTP interceptor. It is ignored unless the HTTP client is created with `withInterceptorsFromDi()`. Without it the app logged in fine but every API call went out without a token and got 401, although the backend was correct.

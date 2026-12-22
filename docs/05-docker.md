@@ -111,6 +111,10 @@ Environment variables of the container win over the values read from `.env` or f
 | `images/05-docker-ps.png` | Output of `docker compose ps` (all healthy) |
 | `images/05-eureka-docker.png` | Eureka with the four applications |
 
+![docker compose ps](images/05-docker-ps.png)
+
+![Eureka dashboard](images/05-eureka-docker.png)
+
 ## Lessons learned
 
 - Local ports and Docker ports are the same: stop the local services before `./deploy.sh`.
