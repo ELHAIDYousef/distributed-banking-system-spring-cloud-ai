@@ -124,6 +124,8 @@ Rule: secrets only in the root `.env` (never committed); every new variable is a
 | Preflight request answered 401 | Configure CORS in the security chain |
 | Customer call from account got 401 | Circuit breaker thread had no security context: wrap its executors |
 | Resilience4J keys written with a space (`circuit breaker`) were ignored by Spring | Write `circuitbreaker` and `timelimiter` without a space, also `spring.cloud.openfeign.circuitbreaker.enabled` |
+| Login works but every API call is 401 (no Bearer header sent) | `provideHttpClient(withInterceptorsFromDi())`, because the OAuth library uses a class-based interceptor |
+| Chat answers fail once after a restart of customer-service | The MCP client session is stale; the client reconnects, so the next question works |
 | Port 8080 already used | Keycloak published on 8180 |
 
 ## Checklist for the next application

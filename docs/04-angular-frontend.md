@@ -94,6 +94,12 @@ Spring Data REST answers in HAL: the customer list is in `_embedded.customers`, 
 | `images/04-accounts.png` | Accounts page |
 | `images/04-chat.png` | Chat page with an answer |
 
+![Customers page](images/04-customers.png)
+
+![Accounts page](images/04-accounts.png)
+
+![AI chat page](images/04-chat.png)
+
 ## Lessons learned
 
 - `ngx-markdown` 22 needs Angular 22, so version 21.3 is used.
